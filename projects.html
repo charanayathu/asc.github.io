@@ -1,116 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects | Sri Charan Ayathu</title>
-<meta name="description" content="Pre-sales design projects on AWS, Azure and Google Cloud by Sri Charan Ayathu.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f5f7fa; --ink:#101828; --muted:#475467; --rule:#d5dbe3; --accent:#0b6b75; --bar:#c7d2de;
-  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0f1720; --ink:#e8edf3; --muted:#a3afbd; --rule:#2a3644; --accent:#5cc4cf; --bar:#2f3d4d;}
-}
-*{box-sizing:border-box}
-html{scroll-padding-top:1rem}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65}
-main{max-width:44rem;margin:0 auto;padding:4rem 1.25rem 5rem}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0}
-h1{font-size:clamp(2.1rem,6vw,3rem);letter-spacing:-.01em}
-h2{font-size:1.6rem;margin:4rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
-h3{font-size:1.2rem;margin:2.25rem 0 .5rem}
-p{margin:.75rem 0}
-ul{padding-left:1.25rem;margin:.75rem 0}
-li{margin:.4rem 0}
-a{color:var(--accent);text-underline-offset:.2em}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
-.role{font-size:1.2rem;color:var(--muted);margin:.5rem 0 1.5rem}
-.intro{font-size:1.2rem;max-width:38rem}
-.glance{margin:1.5rem 0 2rem;padding:1rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.5rem}
-.glance dt{color:var(--muted)}
-.glance dd{margin:0}
-.cost{margin:1.5rem 0}
-.cost p{margin:0 0 .6rem;color:var(--muted);font-size:.95rem}
-.row{display:grid;grid-template-columns:8.5rem 1fr;align-items:center;gap:.75rem;margin:.4rem 0}
-.track{height:1.5rem}
-.fill{height:100%;background:var(--bar);border-radius:2px}
-.fill.final{background:var(--accent)}
-.contact{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-top:1rem}
-@media (max-width:30rem){
-  main{padding-top:2.5rem}
-  .glance{grid-template-columns:1fr;gap:0}
-  .glance dd{margin-bottom:.6rem}
-  .row{grid-template-columns:1fr;gap:.2rem}
-}
-
-.nav{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin:0 0 2.5rem}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Charan</title>
+    <style>
+        :root {
+            --bg: #121214;
+            --surface: #1a1a1e;
+            --text: #e1e1e6;
+            --text-secondary: #a8a8b3;
+            --primary: #04d361;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 720px;
+            width: 90%;
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        h1 { font-size: 2.5rem; margin: 0 0 10px; color: #fff; text-align: center; }
+        .intro { color: var(--text-secondary); font-size: 1.1rem; text-align: center; margin: 0 0 30px; }
+        .btn {
+            display: block;
+            background: #202024;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            border: 1px solid #29292e;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        .btn:hover { border-color: var(--primary); background: #29292e; transform: translateY(-2px); }
+        .project { border-top: 1px solid #29292e; margin-top: 40px; padding-top: 10px; }
+        h2 { font-size: 1.6rem; color: #fff; margin: 20px 0 10px; }
+        h3 { font-size: 1.15rem; color: var(--primary); margin: 28px 0 6px; }
+        p, li { color: var(--text-secondary); font-size: 1.05rem; }
+        p { margin: 8px 0; }
+        ul { padding-left: 20px; }
+        li { margin: 6px 0; }
+        strong { color: var(--text); }
+        .glance { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 20px 0; padding: 16px; background: #202024; border-radius: 6px; }
+        .glance dt { color: var(--text-secondary); }
+        .glance dd { margin: 0; color: var(--text); }
+        .cost p { font-size: .95rem; margin-bottom: 10px; }
+        .row { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 12px; margin: 6px 0; color: var(--text-secondary); font-size: .95rem; }
+        .fill { height: 22px; border-radius: 3px; background: #3a3a42; }
+        .fill.final { background: var(--primary); }
+        @media (max-width: 520px) {
+            .container { padding: 24px; }
+            .glance { grid-template-columns: 1fr; gap: 0; }
+            .glance dd { margin-bottom: 8px; }
+            .row { grid-template-columns: 1fr; gap: 2px; }
+        }
+    </style>
 </head>
 <body>
-<main>
 
-<header>
-  <nav class="nav" aria-label="Main">
-    <a href="index.html">Home</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
-  <h1>Projects</h1>
-  <p class="intro">Design work from my pre-sales role. Each project covers the customer’s problem, my design and the result. Customer names and prices are left out.</p>
-</header>
+<div class="container">
+    <h1>Projects</h1>
+    <p class="intro">Design work from my pre-sales role: the customer’s problem, my design and the result. Customer names and prices are left out.</p>
+    <a href="index.html" class="btn">🏠 Back to home</a>
 
-<!-- To add a project: copy a whole <section> ... </section> block below, paste it under the last one, and change its id, title and text. -->
+    <!-- To add a project: copy a whole <div class="project"> ... </div> block below, paste it under the last one, and change its id, title and text. -->
 
-<section id="azure-file-migration">
-  <h2>Moving 80 TB of engineering files to Azure</h2>
+    <div class="project" id="azure-file-migration">
+        <h2>Moving 80 TB of engineering files to Azure</h2>
 
-  <dl class="glance">
-    <dt>My role</dt><dd>Solution design, cost modelling and delivery plan</dd>
-    <dt>Cloud</dt><dd>Microsoft Azure</dd>
-    <dt>Data</dt><dd>About 80 TB on two Windows file servers, millions of files</dd>
-    <dt>Plan</dt><dd>14 weeks to deliver, followed by managed services</dd>
-  </dl>
+        <dl class="glance">
+            <dt>My role</dt><dd>Solution design, cost modelling and delivery plan</dd>
+            <dt>Cloud</dt><dd>Microsoft Azure</dd>
+            <dt>Data</dt><dd>About 80 TB on two Windows file servers, millions of files</dd>
+            <dt>Plan</dt><dd>14 weeks to deliver, followed by managed services</dd>
+        </dl>
 
-  <h3>The challenge</h3>
-  <p>A large manufacturing group kept about 80 TB of shared engineering files on two on-premises file servers. They wanted these in Azure with every folder permission intact and no change to how people open and save files. The hard part was size. Their link to Azure was 100 Mbps, which would take roughly 10 weeks of non-stop copying for 80 TB.</p>
+        <h3>The challenge</h3>
+        <p>A large manufacturing group kept about 80 TB of shared engineering files on two on-premises file servers. They wanted these in Azure with every folder permission intact and no change to how people open and save files. The hard part was size. Their link to Azure was 100 Mbps, which would take roughly 10 weeks of non-stop copying for 80 TB.</p>
 
-  <h3>First approach: ship the bulk data on Azure Data Box</h3>
-  <p>To keep the network out of the bulk copy, I first designed a Data Box approach. The data would be copied onto Microsoft’s encrypted devices at the customer’s site and shipped to Azure. Azure Storage Mover or AzCopy would then catch up on any files that changed in the meantime, which a 100 Mbps link could handle because the daily change was small.</p>
+        <h3>First approach: ship the bulk data on Azure Data Box</h3>
+        <p>To keep the network out of the bulk copy, I first designed a Data Box approach. The data would be copied onto Microsoft’s encrypted devices at the customer’s site and shipped to Azure. Azure Storage Mover or AzCopy would then catch up on any files that changed in the meantime, which a 100 Mbps link could handle because the daily change was small.</p>
 
-  <h3>How the design changed</h3>
-  <p>At the time of the proposal, only Data Box Disks were available. I also knew from trusted sources that full Data Box devices were hard to get in India. Each disk order holds about 35 TB of usable space, so moving all 80 TB would have taken three separate orders, each needing its own copy time and shipping both ways.</p>
-  <p>The final proposal moved the bulk copy to a network-based plan using Azure File Sync, AzCopy and Azure Data Factory, planned as a 5-week transfer inside a 14-week project.</p>
+        <h3>How the design changed</h3>
+        <p>At the time of the proposal, only Data Box Disks were available. I also knew from trusted sources that full Data Box devices were hard to get in India. Each disk order holds about 35 TB of usable space, so moving all 80 TB would have taken three separate orders, each needing its own copy time and shipping both ways.</p>
+        <p>The final proposal moved the bulk copy to a network-based plan using Azure File Sync, AzCopy and Azure Data Factory, planned as a 5-week transfer inside a 14-week project.</p>
 
-  <h3>The final solution</h3>
-  <ul>
-    <li><strong>Azure Files</strong> in Central India as the main home for the shares, so users still see ordinary network folders.</li>
-    <li><strong>Private connectivity</strong> between the office and Azure, with private name lookup, so file traffic stays off the public internet.</li>
-    <li><strong>Azure File Sync</strong> to keep frequently used files local at the office.</li>
-    <li><strong>Long-term retention:</strong> Azure Data Factory copies older data to Blob storage on a schedule, and archive tiers cut its storage cost further.</li>
-    <li><strong>Azure Backup</strong> with daily, weekly, monthly and yearly restore points.</li>
-    <li><strong>Managed services</strong> after go-live, with response targets, monthly reports and quarterly reviews.</li>
-  </ul>
+        <h3>The final solution</h3>
+        <ul>
+            <li><strong>Azure Files</strong> in Central India as the main home for the shares, so users still see ordinary network folders.</li>
+            <li><strong>Private connectivity</strong> between the office and Azure, with private name lookup, so file traffic stays off the public internet.</li>
+            <li><strong>Azure File Sync</strong> to keep frequently used files local at the office.</li>
+            <li><strong>Long-term retention:</strong> Azure Data Factory copies older data to Blob storage on a schedule, and archive tiers cut its storage cost further.</li>
+            <li><strong>Azure Backup</strong> with daily, weekly, monthly and yearly restore points.</li>
+            <li><strong>Managed services</strong> after go-live, with response targets, monthly reports and quarterly reviews.</li>
+        </ul>
 
-  <h3>How I reduced the cost</h3>
-  <p>I built the estimate in several rounds. The first version had extra services and sent most of the data over a paid VPN. Next I separated the one-time migration cost from the ongoing cost. The final version used a public route for the transfer and removed the VPN and name-lookup pieces from the monthly bill. The estimated monthly running cost fell by about 57% from the first version to the last.</p>
+        <h3>How I reduced the cost</h3>
+        <p>I built the estimate in several rounds. The first version had extra services and sent most of the data over a paid VPN. Next I separated the one-time migration cost from the ongoing cost. The final version used a public route for the transfer and removed the VPN and name-lookup pieces from the monthly bill. The estimated monthly running cost fell by about 57% from the first version to the last.</p>
+        <div class="cost" role="img" aria-label="Estimated monthly running cost: first estimate 100, final design 43">
+            <p>Estimated monthly running cost, with the first estimate set to 100</p>
+            <div class="row"><span>First estimate</span><div><div class="fill" style="width:100%"></div></div></div>
+            <div class="row"><span>Final design</span><div><div class="fill final" style="width:43%"></div></div></div>
+        </div>
 
-  <div class="cost" role="img" aria-label="Estimated monthly running cost: first estimate 100, final design 43">
-    <p>Estimated monthly running cost, with the first estimate set to 100</p>
-    <div class="row"><span>First estimate</span><div class="track"><div class="fill" style="width:100%"></div></div></div>
-    <div class="row"><span>Final design</span><div class="track"><div class="fill final" style="width:43%"></div></div></div>
-  </div>
+        <h3>Outcome</h3>
+        <p>I delivered the full solution, delivery plan, services agreement and cost model. The customer chose an alternative hosting option from the same company.</p>
 
-  <h3>Outcome</h3>
-  <p>I delivered the full solution, delivery plan, services agreement and cost model. The customer chose an alternative hosting option from the same company.</p>
+        <!-- Add a short "What I took from it" section here when you have written it. -->
+    </div>
+</div>
 
-  <!-- Add a short "What I took from it" section here when you have written it. -->
-</section>
-
-</main>
 </body>
 </html>
