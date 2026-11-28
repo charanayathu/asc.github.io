@@ -25,7 +25,8 @@
             min-height: 100vh;
         }
         .container {
-            max-width: 720px;
+            box-sizing: border-box;
+            max-width: 760px;
             width: 90%;
             background: var(--surface);
             padding: 40px;
@@ -68,6 +69,18 @@
             .glance dd { margin-bottom: 8px; }
             .row { grid-template-columns: 1fr; gap: 2px; }
         }
+        .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 25px; }
+        .tile { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 10px; background: #202024; border: 1px solid #29292e; border-radius: 6px; color: #fff; text-decoration: none; font-weight: 600; transition: all 0.2s ease; }
+        .tile:hover, .tile:focus-visible { border-color: var(--primary); background: #29292e; transform: translateY(-2px); }
+        .panel { display: none; }
+        .panel:target { display: block; }
+        .panel .project { margin-top: 30px; }
+        .soon { color: var(--text-secondary); text-align: center; margin-top: 30px; }
+        .diagram { overflow-x: auto; margin: 16px 0; padding: 12px; background: #202024; border-radius: 6px; }
+        .diagram svg { display: block; width: 100%; min-width: 620px; height: auto; }
+        .caption { font-size: .9rem; text-align: center; }
+        a:focus-visible, .btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+        @media (max-width: 520px) { .tiles { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -77,9 +90,16 @@
     <p class="intro">Design work from my pre-sales role: the customer’s problem, my design and the result. Customer names and prices are left out.</p>
     <a href="index.html" class="btn">🏠 Back to home</a>
 
-    <!-- To add a project: copy a whole <div class="project"> ... </div> block below, paste it under the last one, and change its id, title and text. -->
+    <div class="tiles">
+        <a href="#azure" class="tile"><svg viewBox="0 0 60 50" width="56" height="48" aria-hidden="true"><polygon points="22,5 36,5 14,43 1,43" fill="#0078d4"/><polygon points="38,14 58,43 20,43" fill="#50a0ea"/></svg><span>Azure</span></a>
+        <a href="#aws" class="tile"><svg viewBox="0 0 60 50" width="56" height="48" aria-hidden="true"><text x="30" y="27" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">aws</text><path d="M8 36 Q30 50 52 36" stroke="#ff9900" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>AWS</span></a>
+        <a href="#gcp" class="tile"><svg viewBox="0 0 60 50" width="56" height="48" aria-hidden="true"><defs><linearGradient id="gc" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4285f4"/><stop offset=".25" stop-color="#4285f4"/><stop offset=".25" stop-color="#ea4335"/><stop offset=".5" stop-color="#ea4335"/><stop offset=".5" stop-color="#fbbc04"/><stop offset=".75" stop-color="#fbbc04"/><stop offset=".75" stop-color="#34a853"/><stop offset="1" stop-color="#34a853"/></linearGradient></defs><path d="M16 40 C6 40 4 26 14 24 C14 10 32 6 38 18 C50 16 56 38 44 40 Z" fill="none" stroke="url(#gc)" stroke-width="4" stroke-linejoin="round"/></svg><span>Google Cloud</span></a>
+    </div>
 
-    <div class="project" id="azure-file-migration">
+    <!-- To add a project: copy a whole <div class="project"> ... </div> block, paste it under the last project inside the right cloud panel, and change its id, title and text. -->
+
+    <section class="panel" id="azure">
+        <div class="project" id="azure-file-migration">
         <h2>Moving 80 TB of engineering files to Azure</h2>
 
         <dl class="glance">
@@ -109,6 +129,56 @@
             <li><strong>Managed services</strong> after go-live, with response targets, monthly reports and quarterly reviews.</li>
         </ul>
 
+        <h3>Architecture</h3>
+        <p>How the office connects to Azure privately, and how file traffic, file sync and name lookups flow.</p>
+        <div class="diagram"><svg viewBox="0 0 720 400" role="img" aria-label="Hybrid connectivity: on-premises clients, file server, DNS server and VPN gateway connect through a site-to-site tunnel to an Azure virtual network with private endpoints, Azure file share, storage sync service and Azure Backup">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#04d361"/></marker></defs>
+<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" fill="#e1e1e6" text-anchor="middle">
+<rect x="10" y="30" width="220" height="350" rx="8" fill="none" stroke="#a8a8b3" stroke-dasharray="6 4"/>
+<text x="120" y="52" fill="#a8a8b3">On-premises</text>
+<rect x="25" y="70" width="190" height="40" rx="5" fill="#202024" stroke="#3a3a42"/><text x="120" y="95">Clients</text>
+<rect x="25" y="130" width="190" height="40" rx="5" fill="#202024" stroke="#3a3a42"/><text x="120" y="155">File server (sync agent)</text>
+<rect x="25" y="190" width="190" height="40" rx="5" fill="#202024" stroke="#3a3a42"/><text x="120" y="215">DNS server</text>
+<rect x="25" y="300" width="190" height="50" rx="5" fill="#202024" stroke="#3a3a42"/><text x="120" y="330">VPN gateway</text>
+<rect x="360" y="30" width="350" height="350" rx="8" fill="none" stroke="#4aa3ff"/>
+<text x="535" y="50" fill="#4aa3ff">Azure virtual network</text>
+<rect x="510" y="60" width="185" height="150" rx="6" fill="none" stroke="#3a3a42" stroke-dasharray="4 3"/>
+<text x="602" y="78" fill="#a8a8b3" font-size="11">Private endpoint subnet</text>
+<rect x="522" y="90" width="161" height="40" rx="5" fill="#202024" stroke="#3a3a42"/><text x="602" y="115">Endpoint: file share</text>
+<rect x="522" y="145" width="161" height="40" rx="5" fill="#202024" stroke="#3a3a42"/><text x="602" y="170">Endpoint: file sync</text>
+<rect x="375" y="190" width="120" height="50" rx="5" fill="#202024" stroke="#3a3a42"/><text x="435" y="212">DNS private</text><text x="435" y="228">resolver</text>
+<rect x="375" y="250" width="120" height="40" rx="5" fill="#202024" stroke="#3a3a42"/><text x="435" y="275">Private DNS zones</text>
+<rect x="375" y="300" width="120" height="50" rx="5" fill="#202024" stroke="#3a3a42"/><text x="435" y="330">VPN gateway</text>
+<rect x="510" y="230" width="185" height="36" rx="5" fill="#202024" stroke="#3a3a42"/><text x="602" y="253">Azure file share</text>
+<rect x="510" y="276" width="185" height="36" rx="5" fill="#202024" stroke="#3a3a42"/><text x="602" y="299">Storage sync service</text>
+<rect x="510" y="322" width="185" height="36" rx="5" fill="#202024" stroke="#3a3a42"/><text x="602" y="345">Azure Backup</text>
+</g>
+<g stroke="#04d361" stroke-width="2" fill="none" marker-end="url(#ar)">
+<line x1="215" y1="325" x2="375" y2="325"/>
+<line x1="215" y1="90" x2="522" y2="108"/>
+<line x1="215" y1="150" x2="522" y2="165"/>
+<line x1="215" y1="210" x2="375" y2="212" stroke-dasharray="5 3"/>
+<line x1="602" y1="210" x2="602" y2="230"/>
+</g>
+<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#a8a8b3" text-anchor="middle">
+<text x="295" y="316">Site-to-site tunnel</text><text x="330" y="80">SMB traffic</text><text x="320" y="148">File sync traffic</text><text x="295" y="202">DNS query</text>
+</g></svg></div>
+        <div class="diagram"><svg viewBox="0 0 780 230" role="img" aria-label="Long-term retention: Azure Data Factory copies data from the Azure file share to a Blob storage container, and a lifecycle policy moves it to the archive tier">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#04d361"/></marker></defs>
+<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" fill="#e1e1e6" text-anchor="middle">
+<rect x="10" y="40" width="140" height="70" rx="6" fill="#202024" stroke="#4aa3ff"/><text x="80" y="70">Azure file share</text><text x="80" y="90" fill="#a8a8b3" font-size="11">Source</text>
+<rect x="215" y="40" width="140" height="70" rx="6" fill="#202024" stroke="#4aa3ff"/><text x="285" y="68">Azure Data Factory</text><text x="285" y="88" fill="#a8a8b3" font-size="11">Scheduled copy</text>
+<rect x="420" y="40" width="140" height="70" rx="6" fill="#202024" stroke="#4aa3ff"/><text x="490" y="70">Blob container</text><text x="490" y="90" fill="#a8a8b3" font-size="11">Destination</text>
+<rect x="625" y="40" width="140" height="70" rx="6" fill="#202024" stroke="#4aa3ff"/><text x="695" y="68">Archive tier</text><text x="695" y="88" fill="#a8a8b3" font-size="11">Lifecycle policy</text>
+<rect x="215" y="150" width="140" height="50" rx="6" fill="none" stroke="#3a3a42" stroke-dasharray="4 3"/><text x="285" y="172">Self-hosted</text><text x="285" y="188">integration runtime</text>
+<rect x="420" y="150" width="140" height="50" rx="6" fill="none" stroke="#3a3a42" stroke-dasharray="4 3"/><text x="490" y="172">Storage Explorer</text><text x="490" y="188">on a VM to verify</text>
+</g>
+<g stroke="#04d361" stroke-width="2" fill="none" marker-end="url(#ar2)">
+<line x1="150" y1="75" x2="215" y2="75"/><line x1="355" y1="75" x2="420" y2="75"/><line x1="560" y1="75" x2="625" y2="75"/>
+<line x1="285" y1="150" x2="285" y2="110" stroke-dasharray="5 3"/>
+</g></svg></div>
+        <p class="caption">Top: the private connection between the office and Azure. Bottom: how older data moves from the file share to cheaper archive storage.</p>
+
         <h3>How I reduced the cost</h3>
         <p>I built the estimate in several rounds. The first version had extra services and sent most of the data over a paid VPN. Next I separated the one-time migration cost from the ongoing cost. The final version used a public route for the transfer and removed the VPN and name-lookup pieces from the monthly bill. The estimated monthly running cost fell by about 57% from the first version to the last.</p>
         <div class="cost" role="img" aria-label="Estimated monthly running cost: first estimate 100, final design 43">
@@ -122,6 +192,9 @@
 
         <!-- Add a short "What I took from it" section here when you have written it. -->
     </div>
+    </section>
+    <section class="panel" id="aws"><p class="soon">AWS projects are coming soon.</p></section>
+    <section class="panel" id="gcp"><p class="soon">Google Cloud projects are coming soon.</p></section>
 </div>
 
 </body>
