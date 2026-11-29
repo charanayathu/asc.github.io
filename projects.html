@@ -327,7 +327,94 @@
         <a class="back" href="#azure">← All Azure projects</a>
     </div>
     </section>
-    <section class="panel" id="aws"><p class="soon">AWS projects are coming soon.</p></section>
+    <section class="panel" id="aws">
+        <div class="case-list">
+            <h2 class="list-title">AWS projects</h2>
+            <div class="cases">
+                <a class="case" href="#aws-rds-storage-reduction">
+                    <span class="case-title">RDS MySQL storage reduction from 500 GB to 100 GB: blue/green migration</span>
+                    <span class="case-sum">Amazon RDS cannot shrink storage in place, so I designed a new smaller database, a live copy and a short switchover, with the old one kept as a fallback.</span>
+                    <span class="tags"><span class="tag">Database migration</span><span class="tag">Cost savings</span><span class="tag">Proposed</span></span>
+                </a>
+            </div>
+        </div>
+        <div class="project" id="aws-rds-storage-reduction">
+        <a class="back" href="#aws">← All AWS projects</a>
+        <h2>RDS MySQL storage reduction from 500 GB to 100 GB: blue/green migration</h2>
+
+        <dl class="glance">
+            <dt>My role</dt><dd>Migration design and delivery plan</dd>
+            <dt>Cloud</dt><dd>Amazon Web Services</dd>
+            <dt>Data</dt><dd>One production MySQL database server on Amazon RDS with 4 databases and 500 GB of storage set aside</dd>
+            <dt>Plan</dt><dd>1 day of assessment, a migration window of about a working day, then 7 days of monitoring</dd>
+            <dt>Status</dt><dd>Designed and proposed</dd>
+        </dl>
+
+        <h3>The challenge</h3>
+        <p>As part of a cost-saving drive, the customer wanted to cut the storage on their production MySQL database from 500 GB to 100 GB. Amazon RDS lets you add storage to a running database but not take it away. The only route is a new, smaller database and a move of the data, without interrupting a live production system.</p>
+
+        <h3>The approach: build the new database beside the old one</h3>
+        <p>I used a blue/green approach. Blue is the current live database. Green is a new 100 GB database of the same type, in the same network and region. AWS Database Migration Service copies the data across while Blue keeps serving every request. Once Green is checked, the applications are pointed at it in a short switchover window.</p>
+        <p>Blue stays untouched for 7 days as a fallback. After the customer signs off in writing, they take a final snapshot and delete it. If it is forgotten it keeps costing money, so the plan names this as a customer task.</p>
+
+        <h3>Architecture</h3>
+        <p>How the data is copied, when the applications switch over, and what happens to the old database.</p>
+        <div class="diagram"><svg viewBox="0 0 720 300" role="img" aria-label="Applications use the live 500 GB blue database. AWS Database Migration Service copies the data to the new 100 GB green database, which has automated backups. After the switchover the applications use green, and blue is kept for 7 days as a fallback before a final snapshot and deletion">
+<defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#04d361"/></marker></defs>
+<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" fill="#e1e1e6" text-anchor="middle">
+<rect x="20" y="110" width="150" height="60" rx="6" fill="#202024" stroke="#3a3a42"/><text x="95" y="136">Applications</text><text x="95" y="154" fill="#a8a8b3" font-size="11">Customer systems</text>
+<rect x="290" y="30" width="170" height="80" rx="6" fill="#202024" stroke="#4aa3ff"/><text x="375" y="62">Blue: current database</text><text x="375" y="82" fill="#a8a8b3" font-size="11">500 GB, live</text>
+<rect x="290" y="190" width="170" height="80" rx="6" fill="#202024" stroke="#04d361"/><text x="375" y="222">Green: new database</text><text x="375" y="242" fill="#a8a8b3" font-size="11">100 GB, checked first</text>
+<rect x="540" y="30" width="160" height="80" rx="6" fill="none" stroke="#3a3a42" stroke-dasharray="4 3"/><text x="620" y="62">Fallback for 7 days</text><text x="620" y="82" fill="#a8a8b3" font-size="11">Then snapshot and delete</text>
+<rect x="540" y="190" width="160" height="80" rx="6" fill="#202024" stroke="#3a3a42"/><text x="620" y="222">Automated backups</text><text x="620" y="242" fill="#a8a8b3" font-size="11">7-day retention</text>
+</g>
+<line x1="460" y1="70" x2="540" y2="70" stroke="#3a3a42" stroke-width="2" stroke-dasharray="4 3"/>
+<g stroke="#04d361" stroke-width="2" fill="none" marker-end="url(#ar4)">
+<line x1="170" y1="130" x2="290" y2="75"/>
+<line x1="375" y1="110" x2="375" y2="190"/>
+<line x1="170" y1="155" x2="290" y2="225" stroke-dasharray="6 4"/>
+<line x1="460" y1="230" x2="540" y2="230"/>
+</g>
+<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#a8a8b3">
+<text x="205" y="92" text-anchor="middle">Live traffic</text>
+<text x="388" y="155">Data copy (AWS DMS)</text>
+<text x="215" y="204" text-anchor="middle">After switchover</text>
+</g></svg></div>
+        <p class="caption">Solid lines: live traffic and the data copy. Dashed line: the applications move to Green at the switchover.</p>
+
+        <h3>The steps</h3>
+        <ol>
+            <li><strong>Assess (1 day):</strong> measure how much data is really used across the 4 databases, and list every application that connects to Blue.</li>
+            <li><strong>Build Green:</strong> create the new 100 GB database with automated backups kept for 7 days.</li>
+            <li><strong>Copy:</strong> AWS Database Migration Service copies all the data across. For 500 GB this is estimated at 4 to 8 hours, and Blue keeps serving production throughout.</li>
+            <li><strong>Check:</strong> confirm the backups are running and the customer tests that their applications work against Green.</li>
+            <li><strong>Switch and watch:</strong> point the applications at Green in a window of about an hour. The customer then monitors CPU, memory, disk activity, connections, error logs and backups for 7 days.</li>
+        </ol>
+
+        <h3>What I checked before shrinking the disk</h3>
+        <ul>
+            <li><strong>Size:</strong> the assessment confirms that 100 GB really is enough before anything is built, because a database that outgrows its disk stops working.</li>
+            <li><strong>Speed:</strong> on older gp2 storage, a disk’s baseline speed depends on its size, so a smaller disk can be slower. I check disk activity first, and the newer gp3 storage type avoids the problem.</li>
+            <li><strong>Changes during the copy:</strong> data written to Blue while the copy runs has to reach Green too. I plan for the copy to keep up with changes until the switchover, so nothing is lost.</li>
+            <li><strong>Going back:</strong> once the applications write to Green, returning to Blue would lose that new data. I keep the switchover window short and test the applications first, so a return is unlikely to be needed.</li>
+        </ul>
+
+        <h3>What it saves</h3>
+        <p>RDS bills storage by the amount set aside, so going from 500 GB to 100 GB cuts the storage charge by 80% every month. The database type does not change, so the instance charge stays the same. For the 7 days when both databases exist the customer pays for both, so the saving starts once Blue is deleted.</p>
+        <div class="cost" role="img" aria-label="Database storage set aside: before 100, after 20">
+            <p>Database storage set aside, with the current size set to 100</p>
+            <div class="row"><span>Before</span><div><div class="fill" style="width:100%"></div></div></div>
+            <div class="row"><span>After</span><div><div class="fill final" style="width:20%"></div></div></div>
+        </div>
+
+        <h3>Who does what</h3>
+        <p>My team builds Green and runs the copy and the switchover. The customer updates their applications to use the new database address, tests them, watches Green for 7 days, and deletes Blue. Changes to application code, database design and performance tuning are outside the scope.</p>
+
+        <h3>Outcome</h3>
+        <p>I wrote the migration plan and services agreement for the customer. At the time of writing it is proposed.</p>
+        <a class="back" href="#aws">← All AWS projects</a>
+    </div>
+    </section>
     <section class="panel" id="gcp"><p class="soon">Google Cloud projects are coming soon.</p></section>
 </div>
 
