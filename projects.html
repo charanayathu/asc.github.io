@@ -125,20 +125,20 @@
             <h2 class="list-title">Azure projects</h2>
             <div class="cases">
                 <a class="case" href="#azure-file-migration">
-                    <span class="case-title">Moving 80 TB of engineering files to Azure</span>
-                    <span class="case-sum">A network-based transfer with Azure File Sync and long-term archive storage, and an estimate cut by about 57%.</span>
+                    <span class="case-title">80 TB file server migration to Azure Files: network transfer</span>
+                    <span class="case-sum">A network-based transfer with Azure File Sync and long-term archive storage, with an estimate cut by about 57%.</span>
                     <span class="tags"><span class="tag">File migration</span><span class="tag">Cost design</span><span class="tag">Proposed</span></span>
                 </a>
                 <a class="case" href="#azure-data-box-disk">
-                    <span class="case-title">Shipping 80 TB of engineering data to Azure on Data Box Disks</span>
-                    <span class="case-sum">An offline bulk copy, hot and cool storage tiers and private access over a VPN.</span>
-                    <span class="tags"><span class="tag">File migration</span><span class="tag">Storage tiers</span><span class="tag">Proposed</span></span>
+                    <span class="case-title">80 TB file server migration to Azure Files: Data Box Disks</span>
+                    <span class="case-sum">An offline bulk copy on Data Box Disks, hot and cool storage tiers, private access over a VPN and a backup tool comparison.</span>
+                    <span class="tags"><span class="tag">File migration</span><span class="tag">Storage tiers</span><span class="tag">Backup choice</span><span class="tag">Proposed</span></span>
                 </a>
             </div>
         </div>
         <div class="project" id="azure-file-migration">
         <a class="back" href="#azure">← All Azure projects</a>
-        <h2>Moving 80 TB of engineering files to Azure</h2>
+        <h2>80 TB file server migration to Azure Files: network transfer</h2>
 
         <dl class="glance">
             <dt>My role</dt><dd>Solution design, cost modelling and delivery plan</dd>
@@ -229,12 +229,12 @@
         <p>I delivered the full solution, delivery plan, services agreement and cost model. The customer chose an alternative hosting option from the same company.</p>
 
         <!-- Add a short "What I took from it" section here when you have written it. -->
-        <p class="also">Related: <a href="#azure-data-box-disk">Shipping 80 TB of engineering data to Azure on Data Box Disks</a>, a similar size and link speed where the bulk copy stayed on disks.</p>
+        <p class="also">Related: <a href="#azure-data-box-disk">80 TB file server migration to Azure Files: Data Box Disks</a>, a similar size and link speed where the bulk copy stayed on disks.</p>
         <a class="back" href="#azure">← All Azure projects</a>
     </div>
         <div class="project" id="azure-data-box-disk">
         <a class="back" href="#azure">← All Azure projects</a>
-        <h2>Shipping 80 TB of engineering data to Azure on Data Box Disks</h2>
+        <h2>80 TB file server migration to Azure Files: Data Box Disks</h2>
 
         <dl class="glance">
             <dt>My role</dt><dd>Solution design, cost estimate and delivery plan</dd>
@@ -260,10 +260,19 @@
             <li><strong>Azure Files, cool tier:</strong> 50 TB for files that are rarely opened. Keeping data here costs less and reading it costs more, so only older data sits on it.</li>
             <li><strong>Private access only:</strong> a site-to-site VPN and a private endpoint keep the file shares off the public internet.</li>
             <li><strong>Folder permissions</strong> follow the customer’s existing Active Directory, so people sign in the way they do today. The domain must be reachable from Azure, so I listed this as a customer task.</li>
-            <li><strong>Azure Backup</strong> takes snapshots of both shares.</li>
+            <li><strong>Azure Backup</strong> takes snapshots of both shares. I chose it after comparing it with Commvault Metallic (see below).</li>
             <li><strong>Azure Monitor and Defender for Cloud</strong> watch the environment for problems and threats.</li>
             <li><strong>Managed services</strong> after go-live, with response targets by severity, monthly reports and quarterly reviews.</li>
         </ul>
+
+        <h3>Choosing the backup tool</h3>
+        <p>The customer first thought of Commvault for backup. As the cloud team, and a partner of one of Commvault’s distributors, we proposed Commvault Metallic, its cloud-based service, so the customer could compare it with Azure Backup. They chose Azure Backup for three reasons:</p>
+        <ul>
+            <li><strong>Timing:</strong> the Commvault quote from the distributor did not arrive in time for the decision.</li>
+            <li><strong>Upfront commitment:</strong> Commvault needed payment upfront for at least one year.</li>
+            <li><strong>Price:</strong> Commvault cost more than Azure Backup. It protects more of the environment, which likely explains part of the difference.</li>
+        </ul>
+        <p>Azure Backup also stays inside Azure, so it is billed with the rest of the monthly Azure usage.</p>
 
         <h3>Architecture</h3>
         <p>How the disks, the private connection, sign-in, storage and backup fit together.</p>
@@ -314,7 +323,7 @@
 
         <h3>Outcome</h3>
         <p>I delivered the design, delivery plan, cost estimate and services agreement. The proposal has been shared with the customer and is awaiting a decision.</p>
-        <p class="also">Related: <a href="#azure-file-migration">Moving 80 TB of engineering files to Azure</a>, where the bulk copy moved from disks to a network transfer.</p>
+        <p class="also">Related: <a href="#azure-file-migration">80 TB file server migration to Azure Files: network transfer</a>, where the bulk copy moved from disks to a network transfer.</p>
         <a class="back" href="#azure">← All Azure projects</a>
     </div>
     </section>
