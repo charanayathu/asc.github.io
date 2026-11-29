@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Charan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #121214;
@@ -13,7 +16,7 @@
             --primary: #04d361;
         }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.6;
@@ -30,7 +33,8 @@
             width: 90%;
             background: var(--surface);
             padding: 40px;
-            border-radius: 8px;
+            border: 1px solid #29292e;
+            border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
         h1 { font-size: 2.5rem; margin: 0 0 10px; color: #fff; text-align: center; }
@@ -72,14 +76,32 @@
         .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 25px; }
         .tile { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 10px; background: #202024; border: 1px solid #29292e; border-radius: 6px; color: #fff; text-decoration: none; font-weight: 600; transition: all 0.2s ease; }
         .tile:hover, .tile:focus-visible { border-color: var(--primary); background: #29292e; transform: translateY(-2px); }
+        /* A cloud panel opens from its tile; a single case opens from its card. */
         .panel { display: none; }
-        .panel:target { display: block; }
-        .panel .project { margin-top: 30px; }
+        .panel:target, .panel:has(.project:target) { display: block; }
+        .panel .project { display: none; margin-top: 30px; scroll-margin-top: 20px; }
+        .panel .project:target { display: block; }
+        .panel:has(.project:target) .case-list { display: none; }
+        .list-title { margin: 30px 0 14px; }
+        .cases { display: grid; gap: 14px; }
+        .case { display: block; padding: 20px; background: #202024; border: 1px solid #29292e; border-radius: 8px; text-decoration: none; transition: border-color .2s ease, background .2s ease; }
+        .case:hover, .case:focus-visible { border-color: var(--primary); background: #29292e; }
+        .case-title { display: block; color: #fff; font-weight: 800; font-size: 1.15rem; margin-bottom: 4px; }
+        .case-sum { display: block; color: var(--text-secondary); font-size: 1rem; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tag { font-size: .8rem; color: var(--primary); border: 1px solid #29292e; border-radius: 999px; padding: 2px 10px; }
+        .back { display: inline-block; margin: 14px 0 0; color: var(--primary); text-decoration: none; font-weight: 600; }
+        .back:hover { text-decoration: underline; }
+        .also { font-size: .95rem; }
+        .also a, .project p a { color: var(--primary); }
+        .container:has(#azure:target) .tile[href="#azure"], .container:has(#azure .project:target) .tile[href="#azure"],
+        .container:has(#aws:target) .tile[href="#aws"], .container:has(#aws .project:target) .tile[href="#aws"],
+        .container:has(#gcp:target) .tile[href="#gcp"], .container:has(#gcp .project:target) .tile[href="#gcp"] { border-color: var(--primary); background: #29292e; }
         .soon { color: var(--text-secondary); text-align: center; margin-top: 30px; }
         .diagram { overflow-x: auto; margin: 16px 0; padding: 12px; background: #202024; border-radius: 6px; }
         .diagram svg { display: block; width: 100%; min-width: 620px; height: auto; }
         .caption { font-size: .9rem; text-align: center; }
-        a:focus-visible, .btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+        a:focus-visible, .btn:focus-visible, .back:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
         @media (max-width: 520px) { .tiles { grid-template-columns: 1fr; } }
     </style>
 </head>
@@ -96,10 +118,26 @@
         <a href="#gcp" class="tile"><svg viewBox="0 0 60 50" width="56" height="48" aria-hidden="true"><defs><linearGradient id="gc" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4285f4"/><stop offset=".25" stop-color="#4285f4"/><stop offset=".25" stop-color="#ea4335"/><stop offset=".5" stop-color="#ea4335"/><stop offset=".5" stop-color="#fbbc04"/><stop offset=".75" stop-color="#fbbc04"/><stop offset=".75" stop-color="#34a853"/><stop offset="1" stop-color="#34a853"/></linearGradient></defs><path d="M16 40 C6 40 4 26 14 24 C14 10 32 6 38 18 C50 16 56 38 44 40 Z" fill="none" stroke="url(#gc)" stroke-width="4" stroke-linejoin="round"/></svg><span>Google Cloud</span></a>
     </div>
 
-    <!-- To add a project: copy a whole <div class="project"> ... </div> block, paste it under the last project inside the right cloud panel, and change its id, title and text. -->
+    <!-- To add a project in a cloud: (1) copy one <a class="case"> card inside that cloud's list and change its href, title, summary and tags; (2) copy a whole <div class="project"> block into the same cloud panel and give it the id that the card points to. -->
 
     <section class="panel" id="azure">
+        <div class="case-list">
+            <h2 class="list-title">Azure projects</h2>
+            <div class="cases">
+                <a class="case" href="#azure-file-migration">
+                    <span class="case-title">Moving 80 TB of engineering files to Azure</span>
+                    <span class="case-sum">A network-based transfer with Azure File Sync and long-term archive storage, and an estimate cut by about 57%.</span>
+                    <span class="tags"><span class="tag">File migration</span><span class="tag">Cost design</span><span class="tag">Proposed</span></span>
+                </a>
+                <a class="case" href="#azure-data-box-disk">
+                    <span class="case-title">Shipping 80 TB of engineering data to Azure on Data Box Disks</span>
+                    <span class="case-sum">An offline bulk copy, hot and cool storage tiers and private access over a VPN.</span>
+                    <span class="tags"><span class="tag">File migration</span><span class="tag">Storage tiers</span><span class="tag">Proposed</span></span>
+                </a>
+            </div>
+        </div>
         <div class="project" id="azure-file-migration">
+        <a class="back" href="#azure">← All Azure projects</a>
         <h2>Moving 80 TB of engineering files to Azure</h2>
 
         <dl class="glance">
@@ -191,6 +229,93 @@
         <p>I delivered the full solution, delivery plan, services agreement and cost model. The customer chose an alternative hosting option from the same company.</p>
 
         <!-- Add a short "What I took from it" section here when you have written it. -->
+        <p class="also">Related: <a href="#azure-data-box-disk">Shipping 80 TB of engineering data to Azure on Data Box Disks</a>, a similar size and link speed where the bulk copy stayed on disks.</p>
+        <a class="back" href="#azure">← All Azure projects</a>
+    </div>
+        <div class="project" id="azure-data-box-disk">
+        <a class="back" href="#azure">← All Azure projects</a>
+        <h2>Shipping 80 TB of engineering data to Azure on Data Box Disks</h2>
+
+        <dl class="glance">
+            <dt>My role</dt><dd>Solution design, cost estimate and delivery plan</dd>
+            <dt>Cloud</dt><dd>Microsoft Azure, South India region</dd>
+            <dt>Data</dt><dd>About 80 TB on three storage systems: about 30 TB used daily and 50 TB rarely opened</dd>
+            <dt>Plan</dt><dd>14 weeks to deliver, followed by managed services</dd>
+            <dt>Status</dt><dd>Designed and proposed</dd>
+        </dl>
+
+        <h3>The challenge</h3>
+        <p>A manufacturing company kept about 80 TB of shared engineering files on three on-premises storage systems. They wanted all of it in Azure with every folder permission intact and no change to how people open and save files. Their link to Azure was 100 Mbps, which would take about 10 weeks of non-stop copying for 80 TB and leave no room for daily work.</p>
+
+        <h3>The approach: ship the bulk copy, send only the changes over the network</h3>
+        <p>I kept the network out of the bulk copy. Microsoft sends encrypted Data Box Disks to the customer’s site, the customer copies the files onto them, and the disks are shipped back and loaded straight into Azure Files. Each order holds about 35 TB of usable space, so I planned three orders.</p>
+        <p>After the bulk load, only the files that changed since the copy still need to move. AzCopy or Azure Storage Mover sends them over the private connection before the final cutover, with the old storage set to read-only so nothing is missed.</p>
+
+        <h3>Checking the catch-up</h3>
+        <p>I tested the plan against the link. The customer expected no more than about 250 GB of changes a day. On a 100 Mbps link that takes under 6 hours even at full speed, so the final catch-up fits inside a weekend or after-hours cutover window.</p>
+
+        <h3>The solution</h3>
+        <ul>
+            <li><strong>Azure Files, hot tier:</strong> 30 TB set aside for the files people open every day.</li>
+            <li><strong>Azure Files, cool tier:</strong> 50 TB for files that are rarely opened. Keeping data here costs less and reading it costs more, so only older data sits on it.</li>
+            <li><strong>Private access only:</strong> a site-to-site VPN and a private endpoint keep the file shares off the public internet.</li>
+            <li><strong>Folder permissions</strong> follow the customer’s existing Active Directory, so people sign in the way they do today. The domain must be reachable from Azure, so I listed this as a customer task.</li>
+            <li><strong>Azure Backup</strong> takes snapshots of both shares.</li>
+            <li><strong>Azure Monitor and Defender for Cloud</strong> watch the environment for problems and threats.</li>
+            <li><strong>Managed services</strong> after go-live, with response targets by severity, monthly reports and quarterly reviews.</li>
+        </ul>
+
+        <h3>Architecture</h3>
+        <p>How the disks, the private connection, sign-in, storage and backup fit together.</p>
+        <div class="diagram"><svg viewBox="0 0 760 430" role="img" aria-label="On-premises storage systems are copied onto Data Box Disks and shipped to Microsoft, which loads them into Azure Files. Users connect through a VPN tunnel to a VPN gateway and private endpoint, then reach the hot and cool Azure Files shares. Active Directory provides folder permissions, Azure Backup protects both shares, and Azure Monitor and Defender for Cloud watch the environment">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#04d361"/></marker></defs>
+<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" fill="#e1e1e6" text-anchor="middle">
+<rect x="10" y="30" width="230" height="380" rx="8" fill="none" stroke="#a8a8b3" stroke-dasharray="6 4"/>
+<text x="125" y="52" fill="#a8a8b3">On-premises</text>
+<rect x="25" y="70" width="200" height="50" rx="5" fill="#202024" stroke="#3a3a42"/><text x="125" y="92">3 storage systems</text><text x="125" y="108" fill="#a8a8b3" font-size="11">About 80 TB</text>
+<rect x="25" y="150" width="200" height="50" rx="5" fill="#202024" stroke="#3a3a42"/><text x="125" y="172">Data Box Disks</text><text x="125" y="188" fill="#a8a8b3" font-size="11">3 orders, loaded on site</text>
+<rect x="25" y="250" width="200" height="40" rx="5" fill="#202024" stroke="#3a3a42"/><text x="125" y="275">Users and applications</text>
+<rect x="25" y="330" width="200" height="50" rx="5" fill="#202024" stroke="#3a3a42"/><text x="125" y="360">VPN device</text>
+<rect x="380" y="30" width="370" height="380" rx="8" fill="none" stroke="#4aa3ff"/>
+<text x="565" y="52" fill="#4aa3ff">Azure South India</text>
+<rect x="395" y="70" width="130" height="50" rx="5" fill="none" stroke="#3a3a42" stroke-dasharray="4 3"/><text x="460" y="92">Azure Monitor</text><text x="460" y="108" fill="#a8a8b3" font-size="11">Defender for Cloud</text>
+<rect x="560" y="70" width="175" height="50" rx="5" fill="#202024" stroke="#3a3a42"/><text x="647" y="92">Active Directory</text><text x="647" y="108" fill="#a8a8b3" font-size="11">Folder permissions</text>
+<rect x="560" y="200" width="175" height="44" rx="5" fill="#202024" stroke="#3a3a42"/><text x="647" y="219">Azure Files, hot</text><text x="647" y="235" fill="#a8a8b3" font-size="11">30 TB, daily use</text>
+<rect x="560" y="255" width="175" height="44" rx="5" fill="#202024" stroke="#3a3a42"/><text x="647" y="274">Azure Files, cool</text><text x="647" y="290" fill="#a8a8b3" font-size="11">50 TB, rarely opened</text>
+<rect x="395" y="240" width="130" height="50" rx="5" fill="#202024" stroke="#3a3a42"/><text x="460" y="270">Private endpoint</text>
+<rect x="395" y="330" width="130" height="50" rx="5" fill="#202024" stroke="#3a3a42"/><text x="460" y="360">VPN gateway</text>
+<rect x="560" y="330" width="175" height="44" rx="5" fill="#202024" stroke="#3a3a42"/><text x="647" y="349">Azure Backup</text><text x="647" y="365" fill="#a8a8b3" font-size="11">Snapshots of both shares</text>
+</g>
+<g stroke="#04d361" stroke-width="2" fill="none" marker-end="url(#ar3)">
+<line x1="125" y1="120" x2="125" y2="150"/>
+<line x1="125" y1="290" x2="125" y2="330"/>
+<line x1="225" y1="355" x2="395" y2="355"/>
+<line x1="460" y1="330" x2="460" y2="290"/>
+<line x1="525" y1="265" x2="560" y2="222"/>
+<line x1="525" y1="265" x2="560" y2="277"/>
+<line x1="647" y1="299" x2="647" y2="330"/>
+<line x1="647" y1="120" x2="647" y2="200"/>
+<path d="M225 175 L600 175 L600 198" stroke-dasharray="6 4"/>
+</g>
+<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#a8a8b3" text-anchor="middle">
+<text x="310" y="167">Shipped to Azure (offline)</text><text x="310" y="345">VPN tunnel</text><text x="310" y="372">users and final sync</text>
+</g></svg></div>
+        <p class="caption">Solid lines: private network traffic. Dashed line: disks shipped to Microsoft and loaded into Azure Files. Azure Monitor and Defender for Cloud watch the whole environment.</p>
+
+        <h3>What drives the monthly cost</h3>
+        <p>Storage is most of the monthly running cost, and backup is about a quarter of it. The VPN and private endpoint are small. Two costs sit outside this chart: the one-time Data Box Disk order, and download charges. Data that users pull from Azure over the VPN is billed per GB, so I list it as a separate line based on actual use.</p>
+        <div class="cost" role="img" aria-label="Share of estimated monthly running cost: cool storage 40 percent, hot storage 29 percent, backup 25 percent, VPN and private endpoint 6 percent">
+            <p>Share of the estimated monthly running cost, without download charges</p>
+            <div class="row"><span>Cool storage 40%</span><div><div class="fill final" style="width:100%"></div></div></div>
+            <div class="row"><span>Hot storage 29%</span><div><div class="fill" style="width:72%"></div></div></div>
+            <div class="row"><span>Backup 25%</span><div><div class="fill" style="width:63%"></div></div></div>
+            <div class="row"><span>VPN, endpoint 6%</span><div><div class="fill" style="width:14%"></div></div></div>
+        </div>
+
+        <h3>Outcome</h3>
+        <p>I delivered the design, delivery plan, cost estimate and services agreement. The proposal has been shared with the customer and is awaiting a decision.</p>
+        <p class="also">Related: <a href="#azure-file-migration">Moving 80 TB of engineering files to Azure</a>, where the bulk copy moved from disks to a network transfer.</p>
+        <a class="back" href="#azure">← All Azure projects</a>
     </div>
     </section>
     <section class="panel" id="aws"><p class="soon">AWS projects are coming soon.</p></section>
