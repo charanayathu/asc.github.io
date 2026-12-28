@@ -57,7 +57,7 @@
         h3 { font-size: 1.15rem; color: var(--primary); margin: 28px 0 6px; }
         p, li { color: var(--text-secondary); font-size: 1.05rem; }
         p { margin: 8px 0; }
-        ul { padding-left: 20px; }
+        ul, ol { padding-left: 20px; }
         li { margin: 6px 0; }
         strong { color: var(--text); }
         .glance { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 20px 0; padding: 16px; background: #202024; border-radius: 6px; }
@@ -124,6 +124,11 @@
         <div class="case-list">
             <h2 class="list-title">Azure projects</h2>
             <div class="cases">
+                <a class="case" href="#azure-app-hosting">
+                    <span class="case-title">Secure application hosting on Azure</span>
+                    <span class="case-sum">A two-server application behind an Application Gateway and web application firewall, built from an empty subscription and handed over to the customer.</span>
+                    <span class="tags"><span class="tag">App hosting</span><span class="tag">Network security</span><span class="tag">Hands-on build</span><span class="tag">Delivered</span></span>
+                </a>
                 <a class="case" href="#azure-file-migration">
                     <span class="case-title">80 TB file server migration to Azure Files: network transfer</span>
                     <span class="case-sum">A network-based transfer with Azure File Sync and long-term archive storage, with an estimate cut by about 57%.</span>
@@ -136,6 +141,73 @@
                 </a>
             </div>
         </div>
+        <div class="project" id="azure-app-hosting">
+        <a class="back" href="#azure">← All Azure projects</a>
+        <h2>Secure application hosting on Azure</h2>
+
+        <dl class="glance">
+            <dt>My role</dt><dd>Azure estimate, hands-on build with a colleague, and handover</dd>
+            <dt>Cloud</dt><dd>Microsoft Azure, Central India region</dd>
+            <dt>Built</dt><dd>Virtual network, subnets, network security groups, Application Gateway with WAF, and two VMs</dd>
+            <dt>Status</dt><dd>Delivered and handed over</dd>
+        </dl>
+
+        <h3>The challenge</h3>
+        <p>A customer wanted to host a business application in Azure, starting from a new subscription with nothing in it. They needed one server for the application and one for its database. The websites had to be open to the public, while only people on the customer’s office network could sign in to the servers. I prepared the estimate, reviewed it with the customer, and then built the environment with a colleague.</p>
+
+        <h3>Architecture</h3>
+        <p>How website visitors reach the application, and how the customer’s team reaches the servers.</p>
+        <div class="diagram"><svg viewBox="0 0 760 325" role="img" aria-label="Public visitors connect over HTTPS to the public IP of an Application Gateway with a WAF policy, in its own subnet of an Azure virtual network in Central India. The gateway sends traffic to the application VM in the application subnet, which uses the database VM in the database subnet. The application and database subnets each have a network security group. Server sign-in to both VMs over SSH is allowed only from the customer office network">
+<defs><marker id="ar-app" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#04d361"/></marker></defs>
+<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" fill="#e1e1e6" text-anchor="middle">
+<rect x="165" y="20" width="585" height="205" rx="8" fill="none" stroke="#4aa3ff"/><text x="457" y="42" fill="#4aa3ff">Azure virtual network, Central India</text>
+<rect x="180" y="60" width="180" height="150" rx="6" fill="none" stroke="#3a3a42" stroke-dasharray="4 3"/><text x="270.0" y="80" fill="#a8a8b3" font-size="11">Gateway subnet</text><rect x="395" y="60" width="155" height="150" rx="6" fill="none" stroke="#3a3a42" stroke-dasharray="4 3"/><text x="472.5" y="80" fill="#a8a8b3" font-size="11">Application subnet</text><rect x="580" y="60" width="155" height="150" rx="6" fill="none" stroke="#3a3a42" stroke-dasharray="4 3"/><text x="657.5" y="80" fill="#a8a8b3" font-size="11">Database subnet</text>
+<rect x="10" y="112" width="100" height="64" rx="5" fill="#202024" stroke="#3a3a42"/><text x="60.0" y="141.0">Visitors</text><text x="60.0" y="158.0" fill="#a8a8b3" font-size="11">Public</text>
+<rect x="195" y="95" width="150" height="48" rx="5" fill="#202024" stroke="#3a3a42"/><text x="270.0" y="116.0">Application Gateway</text><text x="270.0" y="133.0" fill="#a8a8b3" font-size="11">Public IP, SSL</text>
+<rect x="195" y="153" width="150" height="44" rx="5" fill="#202024" stroke="#3a3a42"/><text x="270.0" y="172.0">WAF policy</text><text x="270.0" y="189.0" fill="#a8a8b3" font-size="11">Checks web traffic</text>
+<rect x="410" y="95" width="125" height="48" rx="5" fill="#202024" stroke="#3a3a42"/><text x="472.5" y="116.0">Application VM</text><text x="472.5" y="133.0" fill="#a8a8b3" font-size="11">Backend pool</text>
+<rect x="410" y="153" width="125" height="44" rx="5" fill="#202024" stroke="#3a3a42"/><text x="472.5" y="172.0">NSG</text><text x="472.5" y="189.0" fill="#a8a8b3" font-size="11">Traffic rules</text>
+<rect x="595" y="95" width="125" height="48" rx="5" fill="#202024" stroke="#3a3a42"/><text x="657.5" y="116.0">Database VM</text><text x="657.5" y="133.0" fill="#a8a8b3" font-size="11">Data</text>
+<rect x="595" y="153" width="125" height="44" rx="5" fill="#202024" stroke="#3a3a42"/><text x="657.5" y="172.0">NSG</text><text x="657.5" y="189.0" fill="#a8a8b3" font-size="11">Traffic rules</text>
+<rect x="10" y="260" width="150" height="50" rx="5" fill="#202024" stroke="#3a3a42"/><text x="85.0" y="282.0">Office network</text><text x="85.0" y="299.0" fill="#a8a8b3" font-size="11">Approved IPs only</text>
+</g>
+<g stroke="#04d361" stroke-width="2" fill="none" marker-end="url(#ar-app)"><line x1="110" y1="119" x2="195" y2="119"/><line x1="345" y1="119" x2="410" y2="119"/><line x1="535" y1="119" x2="595" y2="119"/><path d="M160 285 L472 285 L472 210"/><path d="M472 285 L657 285 L657 210"/></g>
+<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#a8a8b3" text-anchor="middle"><text x="138" y="110">HTTPS</text><text x="300" y="276">Server sign-in (SSH)</text></g></svg></div>
+        <p class="caption">Solid lines: website visitors and server sign-in. NSG means network security group. Simplified view of what we built.</p>
+
+        <h3>How we built it, step by step</h3>
+        <ol>
+            <li><strong>Subscription:</strong> we set up the Azure subscription with our cloud distributor. The customer could not see it at first, so we brought the distributor’s solution architect onto a call and fixed it together.</li>
+            <li><strong>Access for our team:</strong> the customer created login IDs for us in their environment, with the Global Administrator role.</li>
+            <li><strong>Resource group:</strong> our first attempt to create one was refused for lack of permission. We gave our login the access it needed on the Azure side and created the group.</li>
+            <li><strong>Resources inside the group:</strong> these hit the same permission problem, and we fixed it the same way.</li>
+            <li><strong>Network:</strong> we created the virtual network, separate subnets for the gateway, application and database, and the network security groups first, so the servers had a controlled place to go.</li>
+            <li><strong>Application Gateway and WAF:</strong> this took the most time, because we set up the customer’s IP whitelist along with the gateway.</li>
+            <li><strong>Traffic routing:</strong> we configured the gateway’s frontend, which receives user requests, and its backend pool, which sends them to the application VM. The database VM is not in the pool.</li>
+            <li><strong>Servers:</strong> we created two VMs, one for the application and one for the database.</li>
+            <li><strong>Server access:</strong> we created PEM key files for signing in and gave them to the customer to test their access.</li>
+            <li><strong>SSL certificate:</strong> a couple of days later the customer asked us to update the certificate. We applied it to the gateway from Azure Cloud Shell.</li>
+            <li><strong>Handover:</strong> we handed the finished environment over to the customer.</li>
+        </ol>
+
+        <h3>Problems we solved</h3>
+        <ul>
+            <li><strong>An administrator who could not create anything:</strong> Global Administrator controls users and sign-in settings. Creating Azure resources needs a separate Azure role on the subscription or resource group. Once we gave our login that access, the build could go ahead.</li>
+            <li><strong>Public websites, private servers:</strong> we first set the IP whitelist in both the WAF and the network security groups. The websites needed to be public, so we removed it from the WAF, which stays attached to the gateway. The whitelist stayed in the network security groups, where it limits server sign-in to the office network. The application’s web ports accept traffic only from inside the virtual network, so visitors have to come through the gateway. The database port is not open to the internet either.</li>
+            <li><strong>The SSL update:</strong> it took three attempts to get right, working to a tight deadline with the certificate and password the customer supplied.</li>
+        </ul>
+
+        <h3>What I would do from day one next time</h3>
+        <ul>
+            <li>Check that the customer can see the subscription, and that our logins have the right Azure role, before build day.</li>
+            <li>Agree who needs to reach the websites and who needs to reach the servers before setting up any whitelist.</li>
+            <li>Ask for the SSL certificate early and check the file, its password and its expiry date before the change.</li>
+        </ul>
+
+        <h3>Outcome</h3>
+        <p>The environment was built, the SSL certificate was updated, and everything was handed over to the customer.</p>
+        <a class="back" href="#azure">← All Azure projects</a>
+    </div>
         <div class="project" id="azure-file-migration">
         <a class="back" href="#azure">← All Azure projects</a>
         <h2>80 TB file server migration to Azure Files: network transfer</h2>
